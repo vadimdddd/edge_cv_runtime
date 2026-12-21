@@ -50,7 +50,7 @@ python scripts/fetch_assets.py
 
 На Linux/macOS активация: `source .venv/bin/activate`.
 
-TensorRT ставится отдельно на машине с поддерживаемой NVIDIA GPU. На GeForce GT 730 и других Fermi/Kepler картах современный TensorRT не работает: бэкенд остаётся в коде и пропускается в `bench`.
+Основные измерения в этом репозитории сделаны на CPU: ONNX Runtime и OpenVINO. TensorRT оставлен как опциональный бэкенд для машины с поддерживаемой NVIDIA GPU. Если TensorRT недоступен, `bench` его пропускает и пишет причину.
 
 ## Команды
 
@@ -106,17 +106,16 @@ OpenVINO:
 
 ## Измерение 2026-12-21
 
-Хост: Windows 11, Intel Core i3-10105F, 8 GB RAM, Python 3.14.3. OpenVINO 2026.5.1, устройство только `CPU` (у процессора нет iGPU). GPU: GeForce GT 730, драйвер 456.71, CUDA 11.1. Камера HP USB Webcam в системе есть, OpenCV её не открыл.
+Хост: Windows 11, Intel Core i3-10105F, 8 GB RAM, Python 3.14.3. Инференс на CPU. OpenVINO 2026.5.1, устройство `CPU`.
 
 Модель YOLOX-Nano, источник `assets/sample.jpg`, 80 кадров после 10 warmup, annotate включён.
 
 | backend | e2e p50, ms | e2e p95, ms | infer p50, ms | e2e FPS |
 | --- | ---: | ---: | ---: | ---: |
-| OpenVINO CPU | 14.95 | 20.39 | 9.40 | 65.78 |
-| ONNX Runtime CPU | 18.00 | 24.99 | 11.62 | 52.79 |
-| TensorRT | skipped | skipped | skipped | skipped |
+| OpenVINO CPU | 13.53 | 18.23 | 8.82 | 69.47 |
+| ONNX Runtime CPU | 15.37 | 18.46 | 10.10 | 65.53 |
 
-TensorRT пропущен: пакет не установлен, а GT 730 современный TensorRT не поддерживает. На этой машине сравнивать можно ORT и OpenVINO. Цифры с Jetson сюда не переносятся.
+Это CPU-стенд. Цифры с другого процессора или ускорителя сюда не переносятся.
 
 ## Ограничения
 
