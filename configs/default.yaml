@@ -1,0 +1,36 @@
+# Default runtime config: YOLOX-Nano on a local image, video, or camera.
+model:
+  path: models/yolox_nano.onnx
+  family: yolox
+  input_name: images
+  input_size: [416, 416]
+  score_threshold: 0.3
+  nms_threshold: 0.45
+  class_names: coco
+
+source:
+  kind: image
+  path: assets/sample.jpg
+  camera_index: 0
+  loop: true
+  width: 640
+  height: 480
+  fps: 30
+
+runtime:
+  backend: ort
+  device: CPU
+  warmup_frames: 10
+  max_frames: 0
+  annotate: true
+  save_video: false
+  output_dir: out
+
+decision:
+  reject_classes: []
+  min_score: 0.3
+
+benchmark:
+  frames: 100
+  warmup_frames: 10
+  backends: [ort, openvino, tensorrt]

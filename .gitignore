@@ -1,0 +1,30 @@
+# Local Python env, caches, downloaded weights and benchmark artifacts.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Downloaded or generated runtime assets
+models/*.onnx
+models/*.xml
+models/*.bin
+models/*.engine
+assets/*.jpg
+assets/*.jpeg
+assets/*.png
+assets/*.mp4
+assets/*.avi
+!assets/.gitkeep
+!models/.gitkeep
+
+# Benchmark and run outputs
+out/
+*.log
+.idea/
+.vscode/
