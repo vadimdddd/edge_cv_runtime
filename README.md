@@ -19,8 +19,10 @@ On-device CV runtime: camera input, ONNX / OpenVINO / TensorRT inference, and p5
 ## Структура
 
 ```text
+assets/sample.jpg             CC0 sample-кадр для run/bench
+examples/                     аннотированные кадры ORT и OpenVINO
 configs/default.yaml          модель, источник, пороги, список бэкендов
-scripts/fetch_assets.py       скачивает YOLOX-Nano и sample.jpg
+scripts/fetch_assets.py       скачивает YOLOX-Nano и при необходимости sample.jpg
 src/edge_cv_runtime/
   capture.py                  камера / видео / картинка / синтетика
   preprocess.py               letterbox
@@ -78,6 +80,24 @@ python -m edge_cv_runtime bench --source image --path assets/sample.jpg --frames
 
 Если камера не открывается, runtime завершается с явной ошибкой. Для проверки без камеры используйте `--source image` или `--source synthetic`.
 
+## Пример
+
+Исходный кадр: `assets/sample.jpg`. YOLOX-Nano находит класс `cat` со score 0.81. Рамка и решение OK рисуются поверх кадра.
+
+Исходный кадр:
+
+![Серый кот на пне, исходный кадр](assets/sample.jpg)
+
+ONNX Runtime:
+
+![Детекция cat на бэкенде ORT](examples/ort_cat.jpg)
+
+OpenVINO:
+
+![Детекция cat на бэкенде OpenVINO](examples/openvino_cat.jpg)
+
+Фото: Grey Domestic Cat, автор gayulo, источник [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grey_Domestic_Cat.jpg) / Pixabay, лицензия CC0. Аннотированные кадры получены командой `run` на этом репозитории.
+
 ## Как читать bench
 
 `p50_ms` — типичная задержка кадра. `p95_ms` — хвост, по нему смотрят бюджет линии или робота. FPS считается как `1000 / mean_ms` по выбранной стадии. В таблице по умолчанию стадия `e2e`: preprocess + infer + postprocess + annotate. Стадия `capture` пишется отдельно; `loop` = capture + e2e.
@@ -114,4 +134,4 @@ python -m pytest tests -q
 
 ## Лицензия
 
-Код репозитория: MIT. YOLOX-Nano: Apache 2.0, Megvii. Sample-изображение скачивается с Wikimedia Commons и в git не кладётся.
+Код репозитория: MIT. YOLOX-Nano: Apache 2.0, Megvii. `assets/sample.jpg`: CC0, gayulo / Pixabay, Wikimedia Commons.

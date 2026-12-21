@@ -20,6 +20,7 @@ assets/*.jpeg
 assets/*.png
 assets/*.mp4
 assets/*.avi
+!assets/sample.jpg
 !assets/.gitkeep
 !models/.gitkeep
 

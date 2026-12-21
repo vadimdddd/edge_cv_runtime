@@ -17,11 +17,9 @@ MODEL_URLS = [
 ]
 MODEL_SHA256 = "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d"
 
-# Wikimedia Commons. Cat is a COCO class and is enough for a smoke detection.
+# CC0 sample: Grey Domestic Cat, gayulo / Pixabay, via Wikimedia Commons.
 IMAGE_URLS = [
-    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cat_November_2010-1a.jpg",
-    "https://huggingface.co/datasets/huggingface/cats-image/resolve/main/cats_image.jpeg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/47/Grey_Domestic_Cat.jpg",
 ]
 USER_AGENT = "edge_cv_runtime/0.1 (https://github.com/vadimdddd/edge_cv_runtime)"
 

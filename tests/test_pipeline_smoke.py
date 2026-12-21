@@ -22,3 +22,5 @@ def test_ort_pipeline_runs_on_sample_image() -> None:
     assert results
     assert metrics.stages["infer"].p50_ms > 0
     assert metrics.stages["e2e"].p95_ms >= metrics.stages["e2e"].p50_ms
+    labels = {det.label for det in results[-1].detections}
+    assert "cat" in labels
