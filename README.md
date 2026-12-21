@@ -4,6 +4,8 @@ On-device CV runtime: camera input, ONNX / OpenVINO / TensorRT inference, and p5
 
 Репозиторий: [github.com/vadimdddd/edge_cv_runtime](https://github.com/vadimdddd/edge_cv_runtime)
 
+ROS 2 обёртка того же CPU-детектора: [ros2_edge_perception](https://github.com/vadimdddd/ros2_edge_perception).
+
 Контур на краю: кадр с камеры, файла или синтетики → letterbox → инференс → YOLOX decode/NMS → решение OK/NG → таблица задержек. Один и тот же ONNX гоняется через ONNX Runtime, OpenVINO и TensorRT. Если бэкенд на машине недоступен, `bench` его пропускает и пишет причину.
 
 ## Возможности
